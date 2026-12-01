@@ -58,12 +58,15 @@ class SearchIndex:
         q = embed.embed_texts([query], embed.TASK_QUERY, self.cfg)
         toks = tokenize(query)
         hits: dict[str, Hit] = {}
+        weights = dict(s["weights"])
+        if len(toks) <= 1 and "single_word_bm25" in s:    # one-word query: exact keyword match counts more
+            weights["card_bm25"] = weights["chunk_bm25"] = s["single_word_bm25"]
 
         def hit(i: str) -> Hit:
             return hits.setdefault(i, Hit(i, self.titles.get(i, i), 0.0))
 
         def fuse(name: str, ranked_ids: list[str]) -> None:
-            w = s["weights"][name]
+            w = weights[name]
             for rank, i in enumerate(dict.fromkeys(ranked_ids)):     # first (best) place per dataset
                 h = hit(i)
                 h.score += w / (k + rank + 1)

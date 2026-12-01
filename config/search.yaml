@@ -42,6 +42,10 @@ search:
     chunk_vec: 1.0
     card_bm25: 0.3       # chosen on eval/queries_dev_v0.csv (0.0-0.3 tie; small keyword share kept for exact terms)
     chunk_bm25: 0.3
+  # One-word queries (at most 1 keyword token after stop words): the keyword lists count as much as the meaning lists.
+  # A rare exact word (a class name, a word only in a manual) was buried by the meaning search at 0.3. Checked 2026-12-01
+  # on known-item words (paper experiments): page word top-10 75% -> 90%, manual word 75% -> 95%; other test sets unchanged.
+  single_word_bm25: 1.0
 
 match_label:             # per-result label from the card cosine (no yes/no "no match" verdict; decided 2026-11-02)
   # PROVISIONAL, read from eval/queries_test_v1.csv (docs/PHASE0_FINDINGS.md §19). Korean queries score higher overall.
