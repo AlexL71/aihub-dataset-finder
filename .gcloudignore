@@ -20,3 +20,4 @@ data/parsed/aihub/docs
 data/parsed/university
 data/index/embedding_cache.sqlite
 promo
+paper/
